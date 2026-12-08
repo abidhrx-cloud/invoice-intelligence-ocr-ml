@@ -1,0 +1,118 @@
+{
+  "ocr_benchmark": {
+    "n_images": 20,
+    "elapsed_sec": 133.19,
+    "raw_cer": 0.2285,
+    "clean_cer": 0.1605,
+    "cer_reduction_pct": 29.8,
+    "raw_wer": 0.2534,
+    "clean_wer": 0.264,
+    "raw_mean_conf": 0.9874,
+    "clean_mean_conf": 0.9881,
+    "raw_total_acc": 1.0,
+    "clean_total_acc": 1.0,
+    "raw_id_acc": 1.0,
+    "clean_id_acc": 1.0
+  },
+  "ml_benchmark": {
+    "dataset_rows": 1600,
+    "fraud_rate": 0.1031,
+    "train_rows": 1120,
+    "val_rows": 240,
+    "test_rows": 240,
+    "best_threshold": 0.45,
+    "metrics_table": [
+      {
+        "model": "XGBoost (Tuned Threshold)",
+        "roc_auc": 0.9886,
+        "pr_auc": 0.9367,
+        "f1": 0.8636,
+        "precision": 0.95,
+        "recall": 0.7917
+      },
+      {
+        "model": "Logistic Regression (Balanced)",
+        "roc_auc": 0.9861,
+        "pr_auc": 0.907,
+        "f1": 0.7143,
+        "precision": 0.625,
+        "recall": 0.8333
+      },
+      {
+        "model": "Isolation Forest (Unsupervised)",
+        "roc_auc": 0.9306,
+        "pr_auc": 0.7243,
+        "f1": 0.6667,
+        "precision": 0.7143,
+        "recall": 0.625
+      }
+    ],
+    "shap_importance": [
+      {
+        "feature": "Vendor Amount Z-Score",
+        "raw_col": "amount_zscore_vendor",
+        "mean_abs_shap": 2.4205
+      },
+      {
+        "feature": "Weekend Billing Flag",
+        "raw_col": "is_weekend",
+        "mean_abs_shap": 1.3908
+      },
+      {
+        "feature": "Duplicate Invoice ID Flag",
+        "raw_col": "duplicate_id_flag",
+        "mean_abs_shap": 1.2612
+      },
+      {
+        "feature": "Arithmetic Mismatch ($)",
+        "raw_col": "arithmetic_residual",
+        "mean_abs_shap": 0.8982
+      },
+      {
+        "feature": "Arithmetic Mismatch (%)",
+        "raw_col": "arithmetic_rel_err",
+        "mean_abs_shap": 0.6996
+      },
+      {
+        "feature": "Tax Rate Deviation",
+        "raw_col": "tax_rate_diff",
+        "mean_abs_shap": 0.4526
+      },
+      {
+        "feature": "Avg Line Item ($)",
+        "raw_col": "avg_line_item",
+        "mean_abs_shap": 0.4029
+      },
+      {
+        "feature": "Tax Amount ($)",
+        "raw_col": "tax",
+        "mean_abs_shap": 0.3822
+      },
+      {
+        "feature": "Invoice Subtotal ($)",
+        "raw_col": "subtotal",
+        "mean_abs_shap": 0.2645
+      },
+      {
+        "feature": "Line Item Count",
+        "raw_col": "line_item_count",
+        "mean_abs_shap": 0.2115
+      },
+      {
+        "feature": "OCR Mean Confidence",
+        "raw_col": "ocr_confidence",
+        "mean_abs_shap": 0.1662
+      },
+      {
+        "feature": "Round-Hundred Amount Flag",
+        "raw_col": "is_round_hundred",
+        "mean_abs_shap": 0.092
+      },
+      {
+        "feature": "Stated Total ($)",
+        "raw_col": "total",
+        "mean_abs_shap": 0.0645
+      }
+    ]
+  }
+}
