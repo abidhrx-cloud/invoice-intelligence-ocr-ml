@@ -22,350 +22,158 @@ ARTIFACT_MODEL = "artifacts/invoice_fraud_xgb.joblib"
 ARTIFACT_METRICS = "artifacts/benchmark_metrics.json"
 
 
-def inject_design_system():
+def inject_swiss_ledger_styles():
     st.markdown(
         """
         <style>
-        @import url('https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
 
         :root {
-          --canvas: #f5f4f0;
-          --card: #ffffff;
-          --subtle: #eceae3;
-          --ink: #14181f;
-          --muted: #5c6270;
-          --border: #e2dfd7;
-          --teal: #0f766e;
-          --red: #b91c1c;
-          --green: #15803d;
+          --paper: #faf9f5;
+          --sheet: #ffffff;
+          --ink: #111827;
+          --muted: #4b5563;
+          --cobalt: #1d4ed8;
+          --vermilion: #dc2626;
+          --forest: #15803d;
         }
 
         html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
           color-scheme: light !important;
-          background-color: var(--canvas) !important;
+          background-color: var(--paper) !important;
           color: var(--ink) !important;
-          font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+          font-family: 'Inter', -apple-system, sans-serif;
         }
         [data-testid="stWidgetLabel"], [data-testid="stWidgetLabel"] p,
         [data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p,
         .stRadio label, .stRadio span, .stCheckbox label, .stCheckbox span,
-        .stMarkdown p, .stMarkdown li, [data-testid="stSlider"] div {
+        .stMarkdown p, .stMarkdown li, [data-testid="stSlider"] div,
+        [data-baseweb="select"] span, [data-baseweb="select"] div,
+        [data-testid="stTickBarMin"], [data-testid="stTickBarMax"], [data-testid="stThumbValue"] {
           color: var(--ink) !important;
         }
         [data-baseweb="popover"], [data-baseweb="menu"], ul[role="listbox"] {
           background-color: #ffffff !important;
           color: var(--ink) !important;
-          border: 1px solid var(--border) !important;
+          border: 1.5px solid var(--ink) !important;
+          border-radius: 0 !important;
         }
         ul[role="listbox"] li { color: var(--ink) !important; }
-        [data-testid="stFileUploaderDropzone"] {
-          background-color: var(--card) !important;
-          border: 1.5px dashed #b8b1a3 !important;
-          color: var(--ink) !important;
-        }
-        [data-testid="stFileUploaderDropzone"] * { color: var(--ink) !important; }
         [data-testid="stHeader"] { background: transparent; height: 0; }
-        [data-testid="stToolbar"], [data-testid="stDecoration"], #MainMenu, footer { display: none !important; }
-        [data-testid="collapsedControl"] { display: none !important; }
-
-        .block-container {
-          max-width: 1160px;
-          padding-top: 1.8rem !important;
-          padding-bottom: 3rem !important;
+        [data-testid="stToolbar"], [data-testid="stDecoration"], #MainMenu, footer, [data-testid="collapsedControl"] {
+          display: none !important;
         }
 
-        h1, h2, h3 {
-          font-family: 'Newsreader', Georgia, serif !important;
-          color: var(--ink);
-          letter-spacing: -0.02em;
+        .block-container { max-width: 1260px; padding-top: 1.3rem !important; padding-bottom: 2.5rem !important; }
+
+        /* Double-rule Swiss Masthead */
+        .ledger-head {
+          display: flex; justify-content: space-between; align-items: center;
+          border-top: 3px solid var(--ink); border-bottom: 1.5px solid var(--ink);
+          padding: 0.75rem 0; margin-bottom: 1rem; gap: 1rem; flex-wrap: wrap;
+        }
+        .ledger-title {
+          font-family: 'DM Serif Display', Georgia, serif; font-size: 2rem; line-height: 1.05;
+          color: var(--ink); margin: 0;
+        }
+        .ledger-meta {
+          font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--muted);
+          text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.25rem;
+        }
+        .rubber-stamp {
+          font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 0.85rem;
+          text-transform: uppercase; letter-spacing: 0.14em;
+          padding: 0.42rem 0.9rem; border: 2.5px solid var(--vermilion); color: var(--vermilion);
+          transform: rotate(-2deg); background: #fef2f2;
+        }
+        .rubber-stamp.ok {
+          border-color: var(--forest); color: var(--forest); background: #f0fdf4;
         }
 
-        .topbar {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          padding-bottom: 1rem;
-          margin-bottom: 1.25rem;
-          border-bottom: 1px solid var(--border);
-          flex-wrap: wrap;
-          gap: 0.75rem;
-        }
-        .brand-wrap { display: flex; align-items: baseline; gap: 0.75rem; }
-        .brand-name {
-          font-family: 'Newsreader', Georgia, serif;
-          font-size: 1.65rem;
-          font-weight: 700;
-          color: var(--ink);
-          letter-spacing: -0.02em;
-        }
-        .brand-sub {
-          font-family: 'JetBrains Mono', monospace;
-          font-size: 0.72rem;
-          color: var(--muted);
-          text-transform: uppercase;
-          letter-spacing: 0.14em;
-        }
-        .status-pill {
-          display: inline-flex;
-          align-items: center;
-          gap: 0.45rem;
-          background: var(--card);
-          border: 1px solid var(--border);
-          border-radius: 999px;
-          padding: 0.32rem 0.85rem;
-          font-family: 'JetBrains Mono', monospace;
-          font-size: 0.72rem;
-          color: var(--ink);
-          box-shadow: 0 1px 2px rgba(0,0,0,0.03);
-        }
-        .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); display: inline-block; }
-
-        /* Segmented Tabs */
-        [data-baseweb="tab-list"] {
-          background: var(--subtle);
-          padding: 4px;
-          border-radius: 10px;
-          border: 1px solid var(--border);
-          gap: 4px;
-          margin-bottom: 1.25rem;
-          width: fit-content;
-        }
-        [data-baseweb="tab"] {
-          background: transparent !important;
-          border-radius: 7px !important;
-          padding: 0.45rem 1.05rem !important;
-          font-family: 'Plus Jakarta Sans', sans-serif !important;
-          font-size: 0.86rem !important;
-          font-weight: 600 !important;
-          color: var(--muted) !important;
-          border: none !important;
-        }
-        [data-baseweb="tab"][aria-selected="true"] {
-          background: var(--card) !important;
-          color: var(--ink) !important;
-          box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-        }
-        [data-baseweb="tab-highlight"], [data-baseweb="tab-border"] { display: none !important; }
-
+        /* Sharp 0px Swiss inputs */
         .stTextInput input, .stNumberInput input, .stSelectbox [data-baseweb="select"] > div {
-          background-color: var(--card) !important;
-          border: 1px solid var(--border) !important;
-          border-radius: 9px !important;
-          font-family: 'Plus Jakarta Sans', sans-serif !important;
+          background: var(--sheet) !important;
+          border: 1.5px solid var(--ink) !important;
+          border-radius: 0 !important;
           color: var(--ink) !important;
-        }
-        [data-baseweb="select"] span, [data-baseweb="select"] div,
-        [data-testid="stTickBarMin"], [data-testid="stTickBarMax"], [data-testid="stThumbValue"] {
-          color: var(--ink) !important;
-        }
-        .stButton > button:not([kind="primary"]) {
-          background-color: var(--card) !important;
-          color: var(--ink) !important;
-          border: 1px solid var(--border) !important;
+          font-family: 'IBM Plex Mono', monospace !important;
+          font-size: 0.82rem !important;
         }
         .stNumberInput button {
-          background-color: var(--subtle) !important;
-          color: var(--ink) !important;
-          border-color: var(--border) !important;
+          background: #f3f4f6 !important; color: var(--ink) !important; border-radius: 0 !important;
         }
 
-        .bento-card {
-          background: var(--card);
-          border: 1px solid var(--border);
-          border-radius: 12px;
-          padding: 1.15rem 1.25rem;
-          box-shadow: 0 1px 2px rgba(0,0,0,0.03), 0 6px 18px rgba(20,24,31,0.03);
-          margin-bottom: 1rem;
+        .swiss-box {
+          background: var(--sheet);
+          border: 1.5px solid var(--ink);
+          padding: 0.85rem 0.95rem;
+          margin-bottom: 0.85rem;
         }
-        .card-kicker {
-          font-family: 'JetBrains Mono', monospace;
-          font-size: 0.68rem;
-          text-transform: uppercase;
-          letter-spacing: 0.14em;
-          color: var(--muted);
-          font-weight: 600;
-          margin-bottom: 0.65rem;
+        .swiss-label {
+          font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; font-weight: 700;
+          text-transform: uppercase; letter-spacing: 0.12em; color: var(--cobalt);
+          border-bottom: 1px solid #e5e7eb; padding-bottom: 0.35rem; margin-bottom: 0.65rem;
         }
-
-        .kpi-grid {
-          display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          gap: 0.85rem;
-          margin-bottom: 1.15rem;
+        .audit-row {
+          display: flex; justify-content: space-between;
+          font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem;
+          padding: 0.28rem 0; border-bottom: 1px dashed #e5e7eb;
         }
-        .kpi-tile {
-          background: var(--card);
-          border: 1px solid var(--border);
-          border-radius: 12px;
-          padding: 0.9rem 1.05rem;
-          box-shadow: 0 1px 2px rgba(0,0,0,0.03);
-        }
-        .kpi-label {
-          font-family: 'JetBrains Mono', monospace;
-          font-size: 0.68rem;
-          text-transform: uppercase;
-          letter-spacing: 0.1em;
-          color: var(--muted);
-        }
-        .kpi-val {
-          font-family: 'Newsreader', Georgia, serif;
-          font-size: 1.65rem;
-          font-weight: 700;
-          color: var(--ink);
-          line-height: 1.15;
-          margin: 0.22rem 0 0.12rem 0;
-        }
-        .kpi-sub {
-          font-family: 'JetBrains Mono', monospace;
-          font-size: 0.71rem;
-          color: var(--teal);
-        }
-
-        .verdict-card {
-          border-radius: 12px;
-          padding: 1.1rem 1.25rem;
-          border: 1px solid var(--border);
-          margin: 0.5rem 0 1rem 0;
-        }
-        .verdict-badge {
-          display: inline-block;
-          font-family: 'JetBrains Mono', monospace;
-          font-size: 0.68rem;
-          font-weight: 600;
-          text-transform: uppercase;
-          letter-spacing: 0.12em;
-          padding: 0.22rem 0.6rem;
-          border-radius: 6px;
-          margin-bottom: 0.45rem;
-          color: #ffffff;
-        }
-        .verdict-title {
-          font-family: 'Newsreader', Georgia, serif;
-          font-size: 1.5rem;
-          font-weight: 700;
-          color: var(--ink);
-          margin: 0 0 0.2rem 0;
-        }
-        .verdict-meta {
-          font-family: 'JetBrains Mono', monospace;
-          font-size: 0.76rem;
-          color: var(--muted);
-        }
-
-        .bar-row { margin-bottom: 0.68rem; }
-        .bar-row:last-child { margin-bottom: 0; }
-        .bar-head {
-          display: flex;
-          justify-content: space-between;
-          font-size: 0.82rem;
-          font-weight: 500;
-          margin-bottom: 0.22rem;
-        }
-        .bar-mono { font-family: 'JetBrains Mono', monospace; font-size: 0.77rem; color: var(--muted); }
-        .bar-track {
-          height: 8px;
-          background: var(--subtle);
-          border-radius: 999px;
-          overflow: hidden;
-        }
-        .bar-fill { height: 100%; border-radius: 999px; }
-
-        .ed-table {
-          width: 100%;
-          border-collapse: collapse;
-          font-size: 0.86rem;
-        }
-        .ed-table th {
-          font-family: 'JetBrains Mono', monospace;
-          font-size: 0.69rem;
-          text-transform: uppercase;
-          letter-spacing: 0.08em;
-          color: var(--muted);
-          text-align: left;
-          padding: 0.6rem 0.65rem;
-          border-bottom: 2px solid var(--ink);
-        }
-        .ed-table td {
-          padding: 0.62rem 0.65rem;
-          border-bottom: 1px solid var(--border);
-          color: var(--ink);
-        }
-        .ed-table tr:last-child td { border-bottom: none; }
-        .ed-num { text-align: right !important; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; }
-        .ed-pill {
-          display: inline-block;
-          font-family: 'JetBrains Mono', monospace;
-          font-size: 0.65rem;
-          padding: 0.14rem 0.48rem;
-          border-radius: 999px;
-          background: #dcfce7;
-          color: #166534;
-          margin-left: 0.4rem;
-        }
+        .audit-row:last-child { border-bottom: none; }
 
         [data-testid="stImage"] img {
-          border: 1px solid var(--border);
-          border-radius: 10px;
-          box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+          border: 1.5px solid var(--ink);
+          border-radius: 0 !important;
         }
+
+        .swiss-table { width: 100%; border-collapse: collapse; font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem; }
+        .swiss-table th {
+          text-align: left; padding: 0.48rem 0.5rem; border-bottom: 2px solid var(--ink);
+          text-transform: uppercase; font-size: 0.66rem; color: var(--muted);
+        }
+        .swiss-table td { padding: 0.48rem 0.5rem; border-bottom: 1px solid #e5e7eb; }
+        .sw-num { text-align: right !important; }
         </style>
         """,
         unsafe_allow_html=True,
     )
 
 
-def render_shap_card(title: str, shap_df: pd.DataFrame):
-    top_df = shap_df.head(8)
+def render_tornado_shap_svg(shap_df: pd.DataFrame):
+    top_df = shap_df.head(7).iloc[::-1]
+    w, h = 440, 235
+    cx, pad_l, pad_r, row_h = 262, 184, 20, 27
     max_abs = float(top_df["SHAP Impact (Log-Odds)"].abs().max()) or 1.0
-    rows = []
-    for _, row in top_df.iterrows():
+    half_span = min(cx - pad_l, w - cx - pad_r) - 10
+
+    elems = [f'<line x1="{cx}" y1="10" x2="{cx}" y2="{h-22}" stroke="#111827" stroke-width="1.4"/>']
+    for idx, (_, row) in enumerate(top_df.iterrows()):
+        y = 18 + idx * row_h
         val = float(row["SHAP Impact (Log-Odds)"])
-        pct = min(100.0, (abs(val) / max_abs) * 100.0)
-        color = "#b91c1c" if val >= 0 else "#15803d"
-        tag = f"Risk {val:+.3f}" if val >= 0 else f"Safe {val:+.3f}"
-        label = f"{row['Feature']} ({row['Value']})"
-        rows.append(
-            f'<div class="bar-row">'
-            f'<div class="bar-head"><span>{html.escape(label)}</span><span class="bar-mono">{tag}</span></div>'
-            f'<div class="bar-track"><div class="bar-fill" style="width:{pct:.1f}%;background:{color};"></div></div>'
-            f'</div>'
-        )
-    st.markdown(
-        f'<div class="bento-card"><div class="card-kicker">{html.escape(title)}</div>{"".join(rows)}</div>',
-        unsafe_allow_html=True,
-    )
+        bar_len = max(2.0, (abs(val) / max_abs) * half_span)
+        col = "#dc2626" if val >= 0 else "#15803d"
+        bx = cx if val >= 0 else cx - bar_len
+        short_name = str(row["Feature"])[:26]
+        elems.append(f'<text x="{pad_l - 8}" y="{y + 12}" text-anchor="end" font-size="9.5" fill="#111827" font-family="IBM Plex Mono,monospace">{html.escape(short_name)}</text>')
+        elems.append(f'<rect x="{bx:.1f}" y="{y + 2}" width="{bar_len:.1f}" height="14" fill="{col}"/>')
+        lx = (bx + bar_len + 4) if val >= 0 else (bx - 4)
+        anc = "start" if val >= 0 else "end"
+        elems.append(f'<text x="{lx:.1f}" y="{y + 12}" text-anchor="{anc}" font-size="8.5" fill="{col}" font-family="IBM Plex Mono,monospace">{val:+.2f}</text>')
+
+    elems.append(f'<text x="{cx - 35}" y="{h - 6}" text-anchor="end" font-size="8" fill="#15803d" font-family="IBM Plex Mono,monospace">&larr; SAFER</text>')
+    elems.append(f'<text x="{cx + 35}" y="{h - 6}" text-anchor="start" font-size="8" fill="#dc2626" font-family="IBM Plex Mono,monospace">HIGHER RISK &rarr;</text>')
+    svg = f'<svg viewBox="0 0 {w} {h}" width="100%" style="display:block;">{"".join(elems)}</svg>'
+    st.markdown(f'<div class="swiss-box"><div class="swiss-label">Tornado SHAP Attribution (Log-Odds)</div>{svg}</div>', unsafe_allow_html=True)
 
 
-def render_global_shap_card(shap_imp: list[dict]):
-    max_val = max(r["mean_abs_shap"] for r in shap_imp) or 1.0
-    rows = []
-    for r in shap_imp[:9]:
-        pct = (r["mean_abs_shap"] / max_val) * 100.0
-        rows.append(
-            f'<div class="bar-row">'
-            f'<div class="bar-head"><span>{html.escape(r["feature"])}</span><span class="bar-mono">{r["mean_abs_shap"]:.4f}</span></div>'
-            f'<div class="bar-track"><div class="bar-fill" style="width:{pct:.1f}%;background:#0f766e;"></div></div>'
-            f'</div>'
-        )
-    st.markdown(
-        f'<div class="bento-card"><div class="card-kicker">Global Mean |SHAP| Feature Importance (XGBoost)</div>{"".join(rows)}</div>',
-        unsafe_allow_html=True,
-    )
-
-
-@st.cache_resource(show_spinner="Loading XGBoost fraud detector & SHAP explainer...")
+@st.cache_resource(show_spinner="Loading XGBoost audit model...")
 def load_fraud_bundle():
     if os.path.exists(ARTIFACT_MODEL):
         bundle = joblib.load(ARTIFACT_MODEL)
     else:
         res = train_and_evaluate_models(seed=42)
-        bundle = {
-            "xgb_model": res["xgb_model"],
-            "vendor_stats": res["vendor_stats"],
-            "threshold": res["best_threshold"],
-        }
-    explainer = shap.TreeExplainer(bundle["xgb_model"])
-    return bundle, explainer
+        bundle = {"xgb_model": res["xgb_model"], "vendor_stats": res["vendor_stats"], "threshold": res["best_threshold"]}
+    return bundle, shap.TreeExplainer(bundle["xgb_model"])
 
 
 def load_benchmark_json():
@@ -380,213 +188,151 @@ def _force_pattern_record(pattern: str, seed_offset: int) -> dict:
     if pattern == "Legitimate":
         return generate_invoice_record(seed_offset, rng, is_fraud=False)
     for attempt in range(40):
-        rec = generate_invoice_record(
-            seed_offset + attempt,
-            rng,
-            is_fraud=True,
-            seen_ids=["INV-2025001", "INV-2025002"],
-        )
+        rec = generate_invoice_record(seed_offset + attempt, rng, is_fraud=True, seen_ids=["INV-2025001", "INV-2025002"])
         if rec["fraud_reason"] == pattern:
             return rec
     return generate_invoice_record(seed_offset, rng, is_fraud=True)
 
 
-st.set_page_config(page_title="LedgerForensics — Invoice OCR & Fraud Audit", layout="wide", initial_sidebar_state="collapsed")
-inject_design_system()
+st.set_page_config(page_title="LEDGERFORENSICS // AP Audit Sheet", layout="wide", initial_sidebar_state="collapsed")
+inject_swiss_ledger_styles()
 
 bundle, explainer = load_fraud_bundle()
 bench = load_benchmark_json()
-
 st.markdown(
     """
-    <div class="topbar">
-      <div class="brand-wrap">
-        <span class="brand-name">LedgerForensics</span>
-        <span class="brand-sub">OpenCV &middot; RapidOCR &middot; XGBoost &middot; SHAP</span>
+    <div class="ledger-head">
+      <div>
+        <h1 class="ledger-title">LEDGERFORENSICS</h1>
+        <div class="ledger-meta">Accounts Payable Forensic Audit Sheet &middot; OpenCV Deskew + RapidOCR + XGBoost + TreeSHAP</div>
       </div>
-      <div class="status-pill">
-        <span class="status-dot"></span>
-        <span>CER -29.8% &middot; PR-AUC 0.9367 &middot; F1 0.8636</span>
+      <div class="ledger-meta" style="text-align:right;">
+        <div>FORM AP-402 // SWISS AUDIT LEDGER</div>
+        <div style="color:#1d4ed8;font-weight:600;">ZERO-TRUST DOCUMENT &amp; LEDGER VERIFICATION</div>
       </div>
     </div>
     """,
     unsafe_allow_html=True,
 )
 
-tab_live, tab_bench = st.tabs([
-    "Scan & Audit Workbench",
-    "Pipeline Benchmarks",
-])
+# Top inline controls strip
+c_mode, c_scen, c_seed, c_th = st.columns([1.2, 1.8, 0.7, 1.3], gap="medium")
+with c_mode:
+    source_mode = st.radio("Source", ["Synthetic degraded scan", "Upload PNG/JPG"], horizontal=True)
 
-with tab_live:
-    c_mode, c_scen, c_seed, c_thresh = st.columns([1.4, 1.8, 0.7, 1.3], gap="medium")
-    with c_mode:
-        source_mode = st.radio(
-            "Input source",
-            ["Synthetic degraded scan", "Upload PNG/JPG"],
-            horizontal=True,
+img_bgr = None
+gt_rec = None
+if source_mode == "Upload PNG/JPG":
+    with c_scen:
+        up_file = st.file_uploader("Upload invoice scan", type=["png", "jpg", "jpeg"])
+        if up_file is not None:
+            img_bgr = cv2.cvtColor(np.array(Image.open(up_file).convert("RGB")), cv2.COLOR_RGB2BGR)
+    with c_th:
+        risk_threshold = st.slider("Audit cutoff", 0.15, 0.90, float(bundle["threshold"]), 0.05)
+else:
+    with c_scen:
+        scenario = st.selectbox(
+            "Test scenario",
+            ["arithmetic_mismatch", "price_outlier", "round_weekend", "duplicate_invoice", "Legitimate"],
+            format_func=lambda x: {
+                "Legitimate": "Legitimate Weekday Invoice",
+                "arithmetic_mismatch": "Tampered Total (Arithmetic Mismatch)",
+                "price_outlier": "Inflated Vendor Amount (Price Outlier)",
+                "round_weekend": "Weekend Round-Hundred Padding",
+                "duplicate_invoice": "Duplicate Invoice ID Replay",
+            }[x],
         )
-    img_bgr = None
-    gt_rec = None
+    with c_seed:
+        seed_val = st.number_input("Seed", min_value=1, max_value=999, value=7, step=1)
+    with c_th:
+        risk_threshold = st.slider("Audit cutoff", 0.15, 0.90, float(bundle["threshold"]), 0.05)
+    gt_rec = _force_pattern_record(scenario, int(seed_val))
+    img_bgr = render_invoice_image(gt_rec, np.random.default_rng(int(seed_val) + 50), degrade=True)
 
-    if source_mode == "Upload PNG/JPG":
-        with c_scen:
-            up_file = st.file_uploader("Upload invoice image", type=["png", "jpg", "jpeg"])
-            if up_file is not None:
-                pil_img = Image.open(up_file).convert("RGB")
-                img_bgr = cv2.cvtColor(np.array(pil_img), cv2.COLOR_RGB2BGR)
-        with c_thresh:
-            risk_threshold = st.slider("Alert threshold", 0.15, 0.90, float(bundle["threshold"]), 0.05)
-    else:
-        with c_scen:
-            scenario = st.selectbox(
-                "Audit scenario",
-                ["arithmetic_mismatch", "price_outlier", "round_weekend", "duplicate_invoice", "Legitimate"],
-                format_func=lambda x: {
-                    "Legitimate": "Legitimate Weekday Invoice",
-                    "arithmetic_mismatch": "Tampered Total (Arithmetic Mismatch)",
-                    "price_outlier": "Inflated Vendor Amount (Price Outlier)",
-                    "round_weekend": "Weekend Round-Hundred Padding",
-                    "duplicate_invoice": "Duplicate Invoice ID Replay",
-                }[x],
-            )
-        with c_seed:
-            seed_val = st.number_input("Seed", min_value=1, max_value=999, value=7, step=1)
-        with c_thresh:
-            risk_threshold = st.slider("Alert threshold", 0.15, 0.90, float(bundle["threshold"]), 0.05)
+if img_bgr is not None:
+    cleaned_bgr, skew_deg = preprocess_invoice_image(img_bgr)
+    ocr_raw = run_ocr(img_bgr)
+    ocr_clean = run_ocr(cleaned_bgr)
+    parsed = parse_invoice_fields(ocr_clean["text"])
 
-        gt_rec = _force_pattern_record(scenario, int(seed_val))
-        img_bgr = render_invoice_image(gt_rec, np.random.default_rng(int(seed_val) + 50), degrade=True)
+    col_scans, col_form, col_shap = st.columns([0.95, 1.0, 1.15], gap="medium")
 
-    if img_bgr is not None:
-        cleaned_bgr, skew_deg = preprocess_invoice_image(img_bgr)
-        ocr_raw = run_ocr(img_bgr)
-        ocr_clean = run_ocr(cleaned_bgr)
-        parsed = parse_invoice_fields(ocr_clean["text"])
+    with col_form:
+        st.markdown('<div class="swiss-label">02 / Extracted Ledger Fields</div>', unsafe_allow_html=True)
+        sub_val = st.number_input("Subtotal ($)", value=float(parsed["subtotal"] if parsed["subtotal"] is not None else (gt_rec["subtotal"] if gt_rec else 0.0)), step=10.0)
+        tax_val = st.number_input("Tax ($)", value=float(parsed["tax"] if parsed["tax"] is not None else (gt_rec["tax"] if gt_rec else 0.0)), step=5.0)
+        tot_val = st.number_input("Stated Total ($)", value=float(parsed["total"] if parsed["total"] is not None else (gt_rec["total"] if gt_rec else 0.0)), step=10.0)
+        vendor_val = st.text_input("Vendor", value=str(parsed["vendor"] or (gt_rec["vendor"] if gt_rec else "Apex Cloud Services")))
+        item_cnt = int(st.number_input("Line items", min_value=1, max_value=20, value=int(gt_rec["line_item_count"] if gt_rec else 3)))
+        dup_flag = int(st.checkbox("Duplicate Invoice ID", value=(gt_rec is not None and gt_rec["fraud_reason"] == "duplicate_invoice")))
+        wknd_flag = int(st.checkbox("Weekend Billing Date", value=(gt_rec is not None and bool(gt_rec["is_weekend"]))))
 
-        left_scans, right_audit = st.columns([1.05, 1], gap="large")
-        with left_scans:
-            s1, s2 = st.columns(2, gap="small")
-            with s1:
-                st.markdown('<div class="card-kicker">Raw Degraded Scan</div>', unsafe_allow_html=True)
-                st.image(cv2.cvtColor(img_bgr, cv2.COLOR_BGR2RGB), width="stretch")
-                st.caption(f"OCR confidence: {ocr_raw['mean_confidence']:.1%}")
-            with s2:
-                st.markdown(f'<div class="card-kicker">OpenCV Deskew ({skew_deg:+.2f} deg)</div>', unsafe_allow_html=True)
-                st.image(cv2.cvtColor(cleaned_bgr, cv2.COLOR_BGR2RGB), width="stretch")
-                st.caption(f"Cleaned confidence: {ocr_clean['mean_confidence']:.1%}")
+    feat_dict = engineer_invoice_features(
+        subtotal=sub_val, tax=tax_val, total=tot_val, vendor=vendor_val,
+        is_weekend=wknd_flag, line_item_count=item_cnt, duplicate_id_flag=dup_flag,
+        ocr_confidence=ocr_clean["mean_confidence"], vendor_stats=bundle["vendor_stats"],
+    )
+    X_row = pd.DataFrame([feat_dict], columns=FEATURE_COLS)
+    risk_prob = float(bundle["xgb_model"].predict_proba(X_row)[0, 1])
+    shap_vals = explainer.shap_values(X_row)[0]
+    flagged = risk_prob >= risk_threshold
+    expected_tot = sub_val + tax_val
+    residual = abs(tot_val - expected_tot)
 
-        with right_audit:
-            st.markdown('<div class="card-kicker">Extracted Ledger Fields (Human-in-the-Loop)</div>', unsafe_allow_html=True)
-            e1, e2, e3 = st.columns(3)
-            sub_val = e1.number_input(
-                "Subtotal ($)",
-                value=float(parsed["subtotal"] if parsed["subtotal"] is not None else (gt_rec["subtotal"] if gt_rec else 0.0)),
-                step=10.0,
-            )
-            tax_val = e2.number_input(
-                "Tax ($)",
-                value=float(parsed["tax"] if parsed["tax"] is not None else (gt_rec["tax"] if gt_rec else 0.0)),
-                step=5.0,
-            )
-            tot_val = e3.number_input(
-                "Total ($)",
-                value=float(parsed["total"] if parsed["total"] is not None else (gt_rec["total"] if gt_rec else 0.0)),
-                step=10.0,
-            )
+    # Render Swiss Masthead + Rubber Stamp right below control strip (placed in top container via anchor or cleanly above columns)
+    stamp_cls = "" if flagged else "ok"
+    stamp_txt = f"AUDIT REQUIRED · {risk_prob:.1%}" if flagged else f"CLEARED · {risk_prob:.1%}"
 
-            v_col, item_col = st.columns([2, 1])
-            vendor_val = v_col.text_input(
-                "Vendor",
-                value=str(parsed["vendor"] or (gt_rec["vendor"] if gt_rec else "Apex Cloud Services")),
-            )
-            item_cnt = int(item_col.number_input("Line items", min_value=1, max_value=20, value=int(gt_rec["line_item_count"] if gt_rec else 3)))
-
-            f1, f2 = st.columns(2)
-            dup_flag = int(f1.checkbox("Duplicate Invoice ID", value=(gt_rec is not None and gt_rec["fraud_reason"] == "duplicate_invoice")))
-            wknd_flag = int(f2.checkbox("Weekend Billing Date", value=(gt_rec is not None and bool(gt_rec["is_weekend"]))))
-
-            feat_dict = engineer_invoice_features(
-                subtotal=sub_val,
-                tax=tax_val,
-                total=tot_val,
-                vendor=vendor_val,
-                is_weekend=wknd_flag,
-                line_item_count=item_cnt,
-                duplicate_id_flag=dup_flag,
-                ocr_confidence=ocr_clean["mean_confidence"],
-                vendor_stats=bundle["vendor_stats"],
-            )
-            X_row = pd.DataFrame([feat_dict], columns=FEATURE_COLS)
-            risk_prob = float(bundle["xgb_model"].predict_proba(X_row)[0, 1])
-            shap_vals = explainer.shap_values(X_row)[0]
-
-            flagged = risk_prob >= risk_threshold
-            bg, border_c = ("#fef2f2", "#b91c1c") if flagged else ("#f0fdf4", "#15803d")
-            badge_txt = "FLAGGED FOR AP AUDIT" if flagged else "CLEARED — LOW RISK"
-            residual = abs(tot_val - (sub_val + tax_val))
-
-            st.markdown(
-                f"""
-                <div class="verdict-card" style="background:{bg};border-color:{border_c};">
-                  <span class="verdict-badge" style="background:{border_c};">{badge_txt}</span>
-                  <div class="verdict-title">Fraud Risk Score: {risk_prob:.1%}</div>
-                  <div class="verdict-meta">Threshold: {risk_threshold:.0%} &middot; Arithmetic mismatch: ${residual:,.2f} &middot; Vendor Z-score: {feat_dict['amount_zscore_vendor']:+.2f}</div>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
-
-            shap_df = pd.DataFrame([
-                {
-                    "Feature": FEATURE_LABELS[col],
-                    "Value": round(float(X_row.iloc[0][col]), 4),
-                    "SHAP Impact (Log-Odds)": round(float(sv), 4),
-                }
-                for col, sv in zip(FEATURE_COLS, shap_vals)
-            ]).sort_values("SHAP Impact (Log-Odds)", key=lambda s: s.abs(), ascending=False)
-
-            render_shap_card("Per-Invoice SHAP Risk Attribution (Log-Odds)", shap_df)
-
-with tab_bench:
-    if bench:
-        ocr_b = bench["ocr_benchmark"]
-        ml_b = bench["ml_benchmark"]
-
+    with col_form:
         st.markdown(
             f"""
-            <div class="kpi-grid">
-              <div class="kpi-tile"><div class="kpi-label">CER Reduction</div><div class="kpi-val">-{ocr_b['cer_reduction_pct']}%</div><div class="kpi-sub">{ocr_b['raw_cer']:.4f} &rarr; {ocr_b['clean_cer']:.4f}</div></div>
-              <div class="kpi-tile"><div class="kpi-label">Total Extraction</div><div class="kpi-val">{ocr_b['clean_total_acc']:.0%}</div><div class="kpi-sub">{ocr_b['n_images']} degraded scans</div></div>
-              <div class="kpi-tile"><div class="kpi-label">XGBoost PR-AUC</div><div class="kpi-val">{ml_b['metrics_table'][0]['pr_auc']:.4f}</div><div class="kpi-sub">ROC-AUC {ml_b['metrics_table'][0]['roc_auc']:.4f}</div></div>
-              <div class="kpi-tile"><div class="kpi-label">XGBoost Precision</div><div class="kpi-val">{ml_b['metrics_table'][0]['precision']:.1%}</div><div class="kpi-sub">F1 {ml_b['metrics_table'][0]['f1']:.4f} @ tau={ml_b['best_threshold']}</div></div>
+            <div class="swiss-box" style="margin-top:0.5rem;">
+              <div class="swiss-label">Arithmetic Audit &amp; Stamp</div>
+              <div class="audit-row"><span>Expected (Sub+Tax)</span><strong>${expected_tot:,.2f}</strong></div>
+              <div class="audit-row"><span>Stated Total</span><strong>${tot_val:,.2f}</strong></div>
+              <div class="audit-row"><span>Mismatch Residual</span><strong style="color:{'#dc2626' if residual > 2 else '#15803d'};">${residual:,.2f}</strong></div>
+              <div class="audit-row"><span>Vendor Z-Score</span><strong>{feat_dict['amount_zscore_vendor']:+.2f} sigma</strong></div>
+              <div style="margin-top:0.7rem;text-align:center;">
+                <span class="rubber-stamp {stamp_cls}" style="display:inline-block;">{stamp_txt}</span>
+              </div>
             </div>
             """,
             unsafe_allow_html=True,
         )
 
-        col_t1, col_t2 = st.columns([1.1, 1], gap="medium")
-        with col_t1:
+    with col_scans:
+        st.markdown('<div class="swiss-label">01 / Document Scan Comparison</div>', unsafe_allow_html=True)
+        st.image(cv2.cvtColor(cleaned_bgr, cv2.COLOR_BGR2RGB), caption=f"OpenCV Deskewed ({skew_deg:+.2f} deg) & 1.35x · Conf {ocr_clean['mean_confidence']:.1%}", width="stretch")
+        with st.expander("View Raw Unprocessed Scan"):
+            st.image(cv2.cvtColor(img_bgr, cv2.COLOR_BGR2RGB), caption=f"Raw Scan · Conf {ocr_raw['mean_confidence']:.1%}", width="stretch")
+
+    with col_shap:
+        st.markdown('<div class="swiss-label">03 / Forensic SHAP &amp; Benchmark</div>', unsafe_allow_html=True)
+        shap_df = pd.DataFrame([
+            {"Feature": FEATURE_LABELS[col], "Value": round(float(X_row.iloc[0][col]), 4), "SHAP Impact (Log-Odds)": round(float(sv), 4)}
+            for col, sv in zip(FEATURE_COLS, shap_vals)
+        ]).sort_values("SHAP Impact (Log-Odds)", key=lambda s: s.abs(), ascending=False)
+        render_tornado_shap_svg(shap_df)
+
+        if bench:
+            ocr_b = bench["ocr_benchmark"]
+            ml_b = bench["ml_benchmark"]
             ml_rows = "".join(
-                f"<tr><td><strong>{r['model']}</strong>"
-                + ("<span class='ed-pill'>Best PR-AUC</span>" if i == 0 else "")
-                + f"</td><td class='ed-num'>{r['roc_auc']:.4f}</td><td class='ed-num'><strong>{r['pr_auc']:.4f}</strong></td>"
-                f"<td class='ed-num'><strong>{r['f1']:.4f}</strong></td><td class='ed-num'>{r['precision']:.4f}</td><td class='ed-num'>{r['recall']:.4f}</td></tr>"
-                for i, r in enumerate(ml_b["metrics_table"])
+                f"<tr><td>{r['model'].split('(')[0].strip()}</td>"
+                f"<td class='sw-num'><strong>{r['pr_auc']:.4f}</strong></td>"
+                f"<td class='sw-num'><strong>{r['f1']:.4f}</strong></td>"
+                f"<td class='sw-num'>{r['precision']:.1%}</td></tr>"
+                for r in ml_b["metrics_table"]
             )
             st.markdown(
                 f"""
-                <div class="bento-card">
-                  <div class="card-kicker">Fraud Classification Benchmark ({ml_b['dataset_rows']:,} Invoices &middot; {ml_b['fraud_rate']:.1%} Fraud Rate)</div>
-                  <table class="ed-table">
-                    <thead><tr><th>Model</th><th class="ed-num">ROC-AUC</th><th class="ed-num">PR-AUC</th><th class="ed-num">F1</th><th class="ed-num">Precision</th><th class="ed-num">Recall</th></tr></thead>
+                <div class="swiss-box">
+                  <div class="swiss-label">Pipeline Benchmarks (CER -{ocr_b['cer_reduction_pct']}% &middot; n={ml_b['dataset_rows']:,})</div>
+                  <table class="swiss-table">
+                    <thead><tr><th>Model</th><th class="sw-num">PR-AUC</th><th class="sw-num">F1</th><th class="sw-num">Prec</th></tr></thead>
                     <tbody>{ml_rows}</tbody>
                   </table>
                 </div>
                 """,
                 unsafe_allow_html=True,
             )
-        with col_t2:
-            render_global_shap_card(ml_b["shap_importance"])
-    else:
-        st.info("Run `python run_benchmark.py` to generate `artifacts/benchmark_metrics.json`.")
